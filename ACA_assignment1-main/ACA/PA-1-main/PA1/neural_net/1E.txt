@@ -1,0 +1,150 @@
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/neural_net$ make
+g++ -std=c++17 -g -Wall -O2 -mavx2 -Iinclude -MMD -c src/main.cpp -o src/main.o
+src/main.cpp: In function ‘int main()’:
+src/main.cpp:16:17: warning: ISO C++ forbids converting a string constant to ‘char*’ [-Wwrite-strings]
+   16 |         A.print("Matrix A:");
+      |                 ^~~~~~~~~~~
+g++ -std=c++17 -g -Wall -O2 -mavx2 -Iinclude -MMD -o bin/main src/main.o src/matrix_operation.o src/nn.o
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/neural_net$ ./bin/main 
+
+=== Matrix Multiplication Performance Benchmark ===
+Matrix size: 512x512
+
+         Basic (ijk):   217.00 ms
+     Reordered (ikj):   133.00 ms
+            Unrolled:   205.00 ms
+       Tiled/Blocked:   129.00 ms
+     SIMD Vectorized:    79.00 ms
+
+Speedup over basic implementation:
+     Reordered (ikj):   1.63x
+            Unrolled:   1.06x
+       Tiled/Blocked:   1.68x
+     SIMD Vectorized:   2.75x
+Matrix: Matrix A:
+  0.2859  -0.8348   0.1731  -0.2791 
+ -0.3512  -0.7107  -0.3695   0.5771 
+  0.5613   0.0379  -0.0259  -0.1555 
+ -0.0187  -0.1049  -0.3022  -0.7202 
+Matrix multiplication benchmark completed.
+
+=== Neural Network Training Performance ===
+Input Matrix:
+Target Matrix:
+
+Training with different optimizations:
+Total loss: 87260.2567 over 262144.0000 elements.
+          Basic - Time:   1030 ms - Final Loss: 0.332871
+ - Counter: 8
+Total loss: 87260.256653 over 262144.000000 elements.
+      Reordered - Time:    399 ms - Final Loss: 0.332871
+ - Counter: 8
+Total loss: 87260.256653 over 262144.000000 elements.
+       Unrolled - Time:    605 ms - Final Loss: 0.332871
+ - Counter: 8
+Total loss: 79308.767670 over 262144.000000 elements.
+          Tiled - Time:    384 ms - Final Loss: 0.302539
+ - Counter: 8
+Total loss: 87260.256653 over 262144.000000 elements.
+     Vectorized - Time:    216 ms - Final Loss: 0.332871
+ - Counter: 8
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/neural_net$ make
+g++ -std=c++17 -g -Wall -O2 -mavx2 -Iinclude -MMD -c src/main.cpp -o src/main.o
+src/main.cpp: In function ‘int main()’:
+src/main.cpp:16:17: warning: ISO C++ forbids converting a string constant to ‘char*’ [-Wwrite-strings]
+   16 |         A.print("Matrix A:");
+      |                 ^~~~~~~~~~~
+g++ -std=c++17 -g -Wall -O2 -mavx2 -Iinclude -MMD -o bin/main src/main.o src/matrix_operation.o src/nn.o
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/neural_net$ ./bin/main 
+
+=== Matrix Multiplication Performance Benchmark ===
+Matrix size: 1024x1024
+
+         Basic (ijk):  1534.00 ms
+     Reordered (ikj):   499.00 ms
+            Unrolled:   908.00 ms
+       Tiled/Blocked:   506.00 ms
+     SIMD Vectorized:   291.00 ms
+
+Speedup over basic implementation:
+     Reordered (ikj):   3.07x
+            Unrolled:   1.69x
+       Tiled/Blocked:   3.03x
+     SIMD Vectorized:   5.27x
+Matrix: Matrix A:
+  0.7778   0.2071  -0.6007   0.3301 
+ -0.7470   0.5390  -0.7951   0.1858 
+  0.2199   0.0400  -0.7023   0.1890 
+ -0.6205  -0.5240  -0.3308  -0.5628 
+Matrix multiplication benchmark completed.
+
+=== Neural Network Training Performance ===
+Input Matrix:
+Target Matrix:
+
+Training with different optimizations:
+Total loss: 87319.5485 over 262144.0000 elements.
+          Basic - Time:    660 ms - Final Loss: 0.333098
+ - Counter: 8
+Total loss: 87319.548536 over 262144.000000 elements.
+      Reordered - Time:    408 ms - Final Loss: 0.333098
+ - Counter: 8
+Total loss: 87319.548536 over 262144.000000 elements.
+       Unrolled - Time:    663 ms - Final Loss: 0.333098
+ - Counter: 8
+Total loss: 79349.879542 over 262144.000000 elements.
+          Tiled - Time:    402 ms - Final Loss: 0.302696
+ - Counter: 8
+Total loss: 87319.548536 over 262144.000000 elements.
+     Vectorized - Time:    226 ms - Final Loss: 0.333098
+ - Counter: 8
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/neural_net$ make
+g++ -std=c++17 -g -Wall -O2 -mavx2 -Iinclude -MMD -c src/main.cpp -o src/main.o
+src/main.cpp: In function ‘int main()’:
+src/main.cpp:16:17: warning: ISO C++ forbids converting a string constant to ‘char*’ [-Wwrite-strings]
+   16 |         A.print("Matrix A:");
+      |                 ^~~~~~~~~~~
+g++ -std=c++17 -g -Wall -O2 -mavx2 -Iinclude -MMD -o bin/main src/main.o src/matrix_operation.o src/nn.o
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/neural_net$ ./bin/main 
+
+=== Matrix Multiplication Performance Benchmark ===
+Matrix size: 2048x2048
+
+         Basic (ijk): 19653.00 ms
+     Reordered (ikj):  4634.00 ms
+            Unrolled: 16105.00 ms
+       Tiled/Blocked:  4087.00 ms
+     SIMD Vectorized:  6209.00 ms
+
+Speedup over basic implementation:
+     Reordered (ikj):   4.24x
+            Unrolled:   1.22x
+       Tiled/Blocked:   4.81x
+     SIMD Vectorized:   3.17x
+Matrix: Matrix A:
+  0.4373   0.1269   0.2538  -0.4654 
+  0.5186  -0.7507  -0.5702   0.8306 
+  0.6242  -0.1835  -0.4392  -0.5377 
+ -0.6251   0.1923   0.1317   0.5553 
+Matrix multiplication benchmark completed.
+
+=== Neural Network Training Performance ===
+Input Matrix:
+Target Matrix:
+
+Training with different optimizations:
+Total loss: 87329.2393 over 262144.0000 elements.
+          Basic - Time:    645 ms - Final Loss: 0.333135
+ - Counter: 8
+Total loss: 87329.239315 over 262144.000000 elements.
+      Reordered - Time:    394 ms - Final Loss: 0.333135
+ - Counter: 8
+Total loss: 87329.239315 over 262144.000000 elements.
+       Unrolled - Time:    630 ms - Final Loss: 0.333135
+ - Counter: 8
+Total loss: 79411.852298 over 262144.000000 elements.
+          Tiled - Time:    390 ms - Final Loss: 0.302932
+ - Counter: 8
+Total loss: 87329.239315 over 262144.000000 elements.
+     Vectorized - Time:    233 ms - Final Loss: 0.333135
+ - Counter: 8

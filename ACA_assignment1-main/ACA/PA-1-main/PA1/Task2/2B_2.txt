@@ -1,0 +1,212 @@
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions ./emb
+
+Time WITHOUT software prefetching: 269 microseconds.
+Time WITH SIMD: 175 microseconds.Speedup (with simd) = 1.53714x
+
+ Performance counter stats for './emb':
+
+    22,531,692,094      instructions                                                          
+
+       2.155465416 seconds time elapsed
+
+       2.014517000 seconds user
+       0.139966000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:113:22: warning: ignoring attributes on template argument ‘__m128’ [-Wignored-attributes]
+  113 |         vector<__m128> simd_registers(chunk_width);
+      |                      ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:190:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  190 | }
+      | ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions ./emb
+
+Time WITHOUT software prefetching: 405 microseconds.
+Time WITH SIMD: 329 microseconds.Speedup (with simd) = 1.231x
+
+ Performance counter stats for './emb':
+
+    45,065,887,486      instructions                                                          
+
+       3.935707200 seconds time elapsed
+
+       3.643846000 seconds user
+       0.289908000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:113:22: warning: ignoring attributes on template argument ‘__m128’ [-Wignored-attributes]
+  113 |         vector<__m128> simd_registers(chunk_width);
+      |                      ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:190:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  190 | }
+      | ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions ./emb
+
+Time WITHOUT software prefetching: 607 microseconds.
+Time WITH SIMD: 438 microseconds.Speedup (with simd) = 1.38584x
+
+ Performance counter stats for './emb':
+
+    90,144,839,108      instructions                                                          
+
+       7.819815684 seconds time elapsed
+
+       7.305713000 seconds user
+       0.506841000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:113:22: warning: ignoring attributes on template argument ‘__m128’ [-Wignored-attributes]
+  113 |         vector<__m128> simd_registers(chunk_width);
+      |                      ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:190:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  190 | }
+      | ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions ./emb
+
+Time WITHOUT software prefetching: 931 microseconds.
+Time WITH SIMD: 742 microseconds.Speedup (with simd) = 1.25472x
+
+ Performance counter stats for './emb':
+
+   180,280,403,848      instructions                                                          
+
+      15.398366781 seconds time elapsed
+
+      14.544245000 seconds user
+       0.831156000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:83:22: warning: ignoring attributes on template argument ‘__m256’ [-Wignored-attributes]
+   83 |         vector<__m256> simd_registers(chunk_width);
+      |                      ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:190:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  190 | }
+      | ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions ./emb
+
+Time WITHOUT software prefetching: 269 microseconds.
+Time WITH SIMD: 150 microseconds.Speedup (with simd) = 1.79333x
+
+ Performance counter stats for './emb':
+
+    22,526,915,503      instructions                                                          
+
+       2.180202322 seconds time elapsed
+
+       2.033115000 seconds user
+       0.147008000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:83:22: warning: ignoring attributes on template argument ‘__m256’ [-Wignored-attributes]
+   83 |         vector<__m256> simd_registers(chunk_width);
+      |                      ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:190:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  190 | }
+      | ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions ./emb
+
+Time WITHOUT software prefetching: 378 microseconds.
+Time WITH SIMD: 213 microseconds.Speedup (with simd) = 1.77465x
+
+ Performance counter stats for './emb':
+
+    45,071,178,813      instructions                                        
+                  
+
+       4.196039175 seconds time elapsed
+
+       3.908723000 seconds user
+       0.285906000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:83:22: warning: ignoring attributes on template argument ‘__m256’ [-Wignored-attributes]
+   83 |         vector<__m256> simd_registers(chunk_width);
+      |                      ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:190:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  190 | }
+      | ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions ./emb
+
+Time WITHOUT software prefetching: 588 microseconds.
+Time WITH SIMD: 324 microseconds.Speedup (with simd) = 1.81481x
+
+ Performance counter stats for './emb':
+
+    90,150,850,953      instructions                                                          
+
+       8.104438532 seconds time elapsed
+
+       7.531457000 seconds user
+       0.542600000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:83:22: warning: ignoring attributes on template argument ‘__m256’ [-Wignored-attributes]
+   83 |         vector<__m256> simd_registers(chunk_width);
+      |                      ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:190:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  190 | }
+      | ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions ./emb
+
+Time WITHOUT software prefetching: 962 microseconds.
+Time WITH SIMD: 496 microseconds.Speedup (with simd) = 1.93952x
+
+ Performance counter stats for './emb':
+
+   180,313,894,522      instructions                                                          
+
+      15.766293568 seconds time elapsed
+
+      14.825930000 seconds user
+       0.928745000 seconds sys
+
+

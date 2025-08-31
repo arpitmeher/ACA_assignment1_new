@@ -1,0 +1,413 @@
+
+[?2004h]0;arpitmeher@arpitmeher-LOQ-15ARP9: ~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[01;32marpitmeher@arpitmeher-LOQ-15ARP9[00m:[01;34m~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[00m$ sudo perf stat -e instructions ./emb
+[?2004l
+
+Time WITHOUT software prefetching: 259 microseconds.
+ Performance counter stats for './emb':
+
+    22,443,338,471      instructions                                                          
+
+       3.370042881 seconds time elapsed
+
+       3.141097000 seconds user
+       0.228007000 seconds sys
+
+
+[?2004h]0;arpitmeher@arpitmeher-LOQ-15ARP9: ~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[01;32marpitmeher@arpitmeher-LOQ-15ARP9[00m:[01;34m~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[00m$ sudo perf stat -e instructions ./emb[14Pg++ -O0 emb.cpp -o emb
+[?2004l
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_prefetching[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:66:1:[m[K [01;35m[Kwarning: [m[Kno return statement in function returning non-void [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wreturn-type-Wreturn-type]8;;[m[K]
+   66 | [01;35m[K}[m[K
+      | [01;35m[K^[m[K
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_simd[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:141:1:[m[K [01;35m[Kwarning: [m[Kno return statement in function returning non-void [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wreturn-type-Wreturn-type]8;;[m[K]
+  141 | [01;35m[K}[m[K
+      | [01;35m[K^[m[K
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_prefetching_simd[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:191:1:[m[K [01;35m[Kwarning: [m[Kno return statement in function returning non-void [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wreturn-type-Wreturn-type]8;;[m[K]
+  191 | [01;35m[K}[m[K
+      | [01;35m[K^[m[K
+[?2004h]0;arpitmeher@arpitmeher-LOQ-15ARP9: ~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[01;32marpitmeher@arpitmeher-LOQ-15ARP9[00m:[01;34m~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[00m$ g++ -O0 emb.cpp -o embsudo perf stat -e instructions ./emb
+[?2004l
+
+Time WITHOUT software prefetching: 423 microseconds.
+ Performance counter stats for './emb':
+
+    44,860,692,906      instructions                                                          
+
+       4.566383636 seconds time elapsed
+
+       4.153956000 seconds user
+       0.410797000 seconds sys
+
+
+[?2004h]0;arpitmeher@arpitmeher-LOQ-15ARP9: ~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[01;32marpitmeher@arpitmeher-LOQ-15ARP9[00m:[01;34m~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[00m$ sudo perf stat -e instructions ./emb[14Pg++ -O0 emb.cpp -o emb
+[?2004l
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_prefetching[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:66:1:[m[K [01;35m[Kwarning: [m[Kno return statement in function returning non-void [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wreturn-type-Wreturn-type]8;;[m[K]
+   66 | [01;35m[K}[m[K
+      | [01;35m[K^[m[K
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_simd[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:141:1:[m[K [01;35m[Kwarning: [m[Kno return statement in function returning non-void [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wreturn-type-Wreturn-type]8;;[m[K]
+  141 | [01;35m[K}[m[K
+      | [01;35m[K^[m[K
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_prefetching_simd[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:191:1:[m[K [01;35m[Kwarning: [m[Kno return statement in function returning non-void [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wreturn-type-Wreturn-type]8;;[m[K]
+  191 | [01;35m[K}[m[K
+      | [01;35m[K^[m[K
+[?2004h]0;arpitmeher@arpitmeher-LOQ-15ARP9: ~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[01;32marpitmeher@arpitmeher-LOQ-15ARP9[00m:[01;34m~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[00m$ g++ -O0 emb.cpp -o embsudo perf stat -e instructions ./emb
+[?2004l
+
+Time WITHOUT software prefetching: 581 microseconds.
+ Performance counter stats for './emb':
+
+    89,722,163,102      instructions                                                          
+
+       9.168044256 seconds time elapsed
+
+       8.392791000 seconds user
+       0.772704000 seconds sys
+
+
+[?2004h]0;arpitmeher@arpitmeher-LOQ-15ARP9: ~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[01;32marpitmeher@arpitmeher-LOQ-15ARP9[00m:[01;34m~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[00m$ sudo perf stat -e instructions ./emb[14Pg++ -O0 emb.cpp -o emb
+[?2004l
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_prefetching[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:66:1:[m[K [01;35m[Kwarning: [m[Kno return statement in function returning non-void [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wreturn-type-Wreturn-type]8;;[m[K]
+   66 | [01;35m[K}[m[K
+      | [01;35m[K^[m[K
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_simd[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:141:1:[m[K [01;35m[Kwarning: [m[Kno return statement in function returning non-void [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wreturn-type-Wreturn-type]8;;[m[K]
+  141 | [01;35m[K}[m[K
+      | [01;35m[K^[m[K
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_prefetching_simd[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:191:1:[m[K [01;35m[Kwarning: [m[Kno return statement in function returning non-void [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wreturn-type-Wreturn-type]8;;[m[K]
+  191 | [01;35m[K}[m[K
+      | [01;35m[K^[m[K
+[?2004h]0;arpitmeher@arpitmeher-LOQ-15ARP9: ~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[01;32marpitmeher@arpitmeher-LOQ-15ARP9[00m:[01;34m~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[00m$ g++ -O0 emb.cpp -o embsudo perf stat -e instructions ./emb
+[?2004l
+
+Time WITHOUT software prefetching: 952 microseconds.
+ Performance counter stats for './emb':
+
+   179,449,093,062      instructions                                                          
+
+      16.735829306 seconds time elapsed
+
+      15.551152000 seconds user
+       1.180707000 seconds sys
+
+
+[?2004h]0;arpitmeher@arpitmeher-LOQ-15ARP9: ~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[01;32marpitmeher@arpitmeher-LOQ-15ARP9[00m:[01;34m~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[00m$ sudo perf stat -e instructions ./emb[14Pg++ -O0 emb.cpp -o emb[1P[1P[1@m[1@a[1@v[1@x
+[?2004l
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_prefetching[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:66:1:[m[K [01;35m[Kwarning: [m[Kno return statement in function returning non-void [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wreturn-type-Wreturn-type]8;;[m[K]
+   66 | [01;35m[K}[m[K
+      | [01;35m[K^[m[K
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_simd[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:113:22:[m[K [01;35m[Kwarning: [m[Kignoring attributes on template argument ‘[01m[K__m128[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wignored-attributes-Wignored-attributes]8;;[m[K]
+  113 |         vector<__m128[01;35m[K>[m[K simd_registers(chunk_width);
+      |                      [01;35m[K^[m[K
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_prefetching_simd[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:191:1:[m[K [01;35m[Kwarning: [m[Kno return statement in function returning non-void [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wreturn-type-Wreturn-type]8;;[m[K]
+  191 | [01;35m[K}[m[K
+      | [01;35m[K^[m[K
+[?2004h]0;arpitmeher@arpitmeher-LOQ-15ARP9: ~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[01;32marpitmeher@arpitmeher-LOQ-15ARP9[00m:[01;34m~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[00m$ g++ -mavx emb.cpp -o embsudo perf stat -e instructions ./emb
+[?2004l
+./emb: Segmentation fault
+
+ Performance counter stats for './emb':
+
+    22,388,148,293      instructions                                                          
+
+       3.214837652 seconds time elapsed
+
+       2.927550000 seconds user
+       0.195737000 seconds sys
+
+
+[?2004h]0;arpitmeher@arpitmeher-LOQ-15ARP9: ~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[01;32marpitmeher@arpitmeher-LOQ-15ARP9[00m:[01;34m~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[00m$ sudo perf stat -e instructions ./emb[12Pg++ -mavx emb.cpp -o emb
+[?2004l
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_prefetching[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:66:1:[m[K [01;35m[Kwarning: [m[Kno return statement in function returning non-void [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wreturn-type-Wreturn-type]8;;[m[K]
+   66 | [01;35m[K}[m[K
+      | [01;35m[K^[m[K
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_simd[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:113:22:[m[K [01;35m[Kwarning: [m[Kignoring attributes on template argument ‘[01m[K__m128[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wignored-attributes-Wignored-attributes]8;;[m[K]
+  113 |         vector<__m128[01;35m[K>[m[K simd_registers(chunk_width);
+      |                      [01;35m[K^[m[K
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_prefetching_simd[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:191:1:[m[K [01;35m[Kwarning: [m[Kno return statement in function returning non-void [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wreturn-type-Wreturn-type]8;;[m[K]
+  191 | [01;35m[K}[m[K
+      | [01;35m[K^[m[K
+[?2004h]0;arpitmeher@arpitmeher-LOQ-15ARP9: ~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[01;32marpitmeher@arpitmeher-LOQ-15ARP9[00m:[01;34m~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[00m$ g++ -mavx emb.cpp -o embsudo perf stat -e instructions ./emb
+[?2004l
+munmap_chunk(): invalid pointer
+./emb: Aborted
+
+ Performance counter stats for './emb':
+
+    22,359,600,691      instructions                                                          
+
+       2.631413294 seconds time elapsed
+
+       2.341562000 seconds user
+       0.204961000 seconds sys
+
+
+[?2004h]0;arpitmeher@arpitmeher-LOQ-15ARP9: ~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[01;32marpitmeher@arpitmeher-LOQ-15ARP9[00m:[01;34m~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[00m$ sudo perf stat -e instructions ./emb[12Pg++ -mavx emb.cpp -o emb
+[?2004l
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_prefetching[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:66:1:[m[K [01;35m[Kwarning: [m[Kno return statement in function returning non-void [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wreturn-type-Wreturn-type]8;;[m[K]
+   66 | [01;35m[K}[m[K
+      | [01;35m[K^[m[K
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_simd[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:113:22:[m[K [01;35m[Kwarning: [m[Kignoring attributes on template argument ‘[01m[K__m128[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wignored-attributes-Wignored-attributes]8;;[m[K]
+  113 |         vector<__m128[01;35m[K>[m[K simd_registers(chunk_width);
+      |                      [01;35m[K^[m[K
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_prefetching_simd[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:191:1:[m[K [01;35m[Kwarning: [m[Kno return statement in function returning non-void [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wreturn-type-Wreturn-type]8;;[m[K]
+  191 | [01;35m[K}[m[K
+      | [01;35m[K^[m[K
+[?2004h]0;arpitmeher@arpitmeher-LOQ-15ARP9: ~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[01;32marpitmeher@arpitmeher-LOQ-15ARP9[00m:[01;34m~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[00m$ g++ -mavx emb.cpp -o embsudo perf stat -e instructions ./emb
+[?2004l
+
+Time WITH SIMD: 235 microseconds.
+ Performance counter stats for './emb':
+
+    22,365,978,034      instructions                                                          
+
+       2.528192109 seconds time elapsed
+
+       2.338628000 seconds user
+       0.188969000 seconds sys
+
+
+[?2004h]0;arpitmeher@arpitmeher-LOQ-15ARP9: ~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[01;32marpitmeher@arpitmeher-LOQ-15ARP9[00m:[01;34m~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[00m$ sudo perf stat -e instructions ./emb[12Pg++ -mavx emb.cpp -o emb
+[?2004l
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_prefetching[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:66:1:[m[K [01;35m[Kwarning: [m[Kno return statement in function returning non-void [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wreturn-type-Wreturn-type]8;;[m[K]
+   66 | [01;35m[K}[m[K
+      | [01;35m[K^[m[K
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_simd[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:113:22:[m[K [01;35m[Kwarning: [m[Kignoring attributes on template argument ‘[01m[K__m128[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wignored-attributes-Wignored-attributes]8;;[m[K]
+  113 |         vector<__m128[01;35m[K>[m[K simd_registers(chunk_width);
+      |                      [01;35m[K^[m[K
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_prefetching_simd[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:191:1:[m[K [01;35m[Kwarning: [m[Kno return statement in function returning non-void [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wreturn-type-Wreturn-type]8;;[m[K]
+  191 | [01;35m[K}[m[K
+      | [01;35m[K^[m[K
+[?2004h]0;arpitmeher@arpitmeher-LOQ-15ARP9: ~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[01;32marpitmeher@arpitmeher-LOQ-15ARP9[00m:[01;34m~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[00m$ g++ -mavx emb.cpp -o embsudo perf stat -e instructions ./emb
+[?2004l
+
+Time WITH SIMD: 363 microseconds.
+ Performance counter stats for './emb':
+
+    44,730,385,723      instructions                                                          
+
+       4.675486235 seconds time elapsed
+
+       4.291010000 seconds user
+       0.382911000 seconds sys
+
+
+[?2004h]0;arpitmeher@arpitmeher-LOQ-15ARP9: ~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[01;32marpitmeher@arpitmeher-LOQ-15ARP9[00m:[01;34m~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[00m$ sudo perf stat -e instructions ./emb[12Pg++ -mavx emb.cpp -o emb
+[?2004l
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_prefetching[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:66:1:[m[K [01;35m[Kwarning: [m[Kno return statement in function returning non-void [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wreturn-type-Wreturn-type]8;;[m[K]
+   66 | [01;35m[K}[m[K
+      | [01;35m[K^[m[K
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_simd[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:113:22:[m[K [01;35m[Kwarning: [m[Kignoring attributes on template argument ‘[01m[K__m128[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wignored-attributes-Wignored-attributes]8;;[m[K]
+  113 |         vector<__m128[01;35m[K>[m[K simd_registers(chunk_width);
+      |                      [01;35m[K^[m[K
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_prefetching_simd[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:191:1:[m[K [01;35m[Kwarning: [m[Kno return statement in function returning non-void [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wreturn-type-Wreturn-type]8;;[m[K]
+  191 | [01;35m[K}[m[K
+      | [01;35m[K^[m[K
+[?2004h]0;arpitmeher@arpitmeher-LOQ-15ARP9: ~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[01;32marpitmeher@arpitmeher-LOQ-15ARP9[00m:[01;34m~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[00m$ g++ -mavx emb.cpp -o embsudo perf stat -e instructions ./emb
+[?2004l
+
+Time WITH SIMD: 514 microseconds.
+ Performance counter stats for './emb':
+
+    89,456,848,135      instructions                                                          
+
+       8.621313044 seconds time elapsed
+
+       7.926627000 seconds user
+       0.692880000 seconds sys
+
+
+[?2004h]0;arpitmeher@arpitmeher-LOQ-15ARP9: ~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[01;32marpitmeher@arpitmeher-LOQ-15ARP9[00m:[01;34m~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[00m$ sudo perf stat -e instructions ./emb[12Pg++ -mavx emb.cpp -o emb
+[?2004l
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_prefetching[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:66:1:[m[K [01;35m[Kwarning: [m[Kno return statement in function returning non-void [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wreturn-type-Wreturn-type]8;;[m[K]
+   66 | [01;35m[K}[m[K
+      | [01;35m[K^[m[K
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_simd[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:113:22:[m[K [01;35m[Kwarning: [m[Kignoring attributes on template argument ‘[01m[K__m128[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wignored-attributes-Wignored-attributes]8;;[m[K]
+  113 |         vector<__m128[01;35m[K>[m[K simd_registers(chunk_width);
+      |                      [01;35m[K^[m[K
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_prefetching_simd[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:191:1:[m[K [01;35m[Kwarning: [m[Kno return statement in function returning non-void [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wreturn-type-Wreturn-type]8;;[m[K]
+  191 | [01;35m[K}[m[K
+      | [01;35m[K^[m[K
+[?2004h]0;arpitmeher@arpitmeher-LOQ-15ARP9: ~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[01;32marpitmeher@arpitmeher-LOQ-15ARP9[00m:[01;34m~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[00m$ g++ -mavx emb.cpp -o embsudo perf stat -e instructions ./emb
+[?2004l
+
+Time WITH SIMD: 869 microseconds.
+ Performance counter stats for './emb':
+
+   178,928,730,903      instructions                                                          
+
+      16.670936096 seconds time elapsed
+
+      15.517329000 seconds user
+       1.149728000 seconds sys
+
+
+[?2004h]0;arpitmeher@arpitmeher-LOQ-15ARP9: ~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[01;32marpitmeher@arpitmeher-LOQ-15ARP9[00m:[01;34m~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[00m$ sudo perf stat -e instructions ./emb
+[?2004l
+
+Time WITH SIMD: 767 microseconds.
+ Performance counter stats for './emb':
+
+   178,993,661,779      instructions                                                          
+
+      17.750030998 seconds time elapsed
+
+      16.240387000 seconds user
+       1.505665000 seconds sys
+
+
+[?2004h]0;arpitmeher@arpitmeher-LOQ-15ARP9: ~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[01;32marpitmeher@arpitmeher-LOQ-15ARP9[00m:[01;34m~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[00m$ sudo perf stat -e instructions ./emb[12Pg++ -mavx emb.cpp -o emb
+[?2004l
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_prefetching[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:66:1:[m[K [01;35m[Kwarning: [m[Kno return statement in function returning non-void [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wreturn-type-Wreturn-type]8;;[m[K]
+   66 | [01;35m[K}[m[K
+      | [01;35m[K^[m[K
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_simd[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:83:22:[m[K [01;35m[Kwarning: [m[Kignoring attributes on template argument ‘[01m[K__m256[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wignored-attributes-Wignored-attributes]8;;[m[K]
+   83 |         vector<__m256[01;35m[K>[m[K simd_registers(chunk_width);
+      |                      [01;35m[K^[m[K
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_prefetching_simd[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:191:1:[m[K [01;35m[Kwarning: [m[Kno return statement in function returning non-void [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wreturn-type-Wreturn-type]8;;[m[K]
+  191 | [01;35m[K}[m[K
+      | [01;35m[K^[m[K
+[?2004h]0;arpitmeher@arpitmeher-LOQ-15ARP9: ~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[01;32marpitmeher@arpitmeher-LOQ-15ARP9[00m:[01;34m~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[00m$ g++ -mavx emb.cpp -o embsudo perf stat -e instructions ./emb
+[?2004l
+
+Time WITH SIMD: 315 microseconds.
+ Performance counter stats for './emb':
+
+    22,373,765,799      instructions                                                          
+
+       2.814695628 seconds time elapsed
+
+       2.596949000 seconds user
+       0.216912000 seconds sys
+
+
+[?2004h]0;arpitmeher@arpitmeher-LOQ-15ARP9: ~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[01;32marpitmeher@arpitmeher-LOQ-15ARP9[00m:[01;34m~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[00m$ sudo perf stat -e instructions ./emb
+[?2004l
+
+Time WITH SIMD: 302 microseconds.
+ Performance counter stats for './emb':
+
+    22,372,063,020      instructions                                                          
+
+       2.922775936 seconds time elapsed
+
+       2.728715000 seconds user
+       0.192909000 seconds sys
+
+
+[?2004h]0;arpitmeher@arpitmeher-LOQ-15ARP9: ~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[01;32marpitmeher@arpitmeher-LOQ-15ARP9[00m:[01;34m~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[00m$ sudo perf stat -e instructions ./emb[12Pg++ -mavx emb.cpp -o emb
+[?2004l
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_prefetching[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:66:1:[m[K [01;35m[Kwarning: [m[Kno return statement in function returning non-void [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wreturn-type-Wreturn-type]8;;[m[K]
+   66 | [01;35m[K}[m[K
+      | [01;35m[K^[m[K
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_simd[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:83:22:[m[K [01;35m[Kwarning: [m[Kignoring attributes on template argument ‘[01m[K__m256[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wignored-attributes-Wignored-attributes]8;;[m[K]
+   83 |         vector<__m256[01;35m[K>[m[K simd_registers(chunk_width);
+      |                      [01;35m[K^[m[K
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_prefetching_simd[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:191:1:[m[K [01;35m[Kwarning: [m[Kno return statement in function returning non-void [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wreturn-type-Wreturn-type]8;;[m[K]
+  191 | [01;35m[K}[m[K
+      | [01;35m[K^[m[K
+[?2004h]0;arpitmeher@arpitmeher-LOQ-15ARP9: ~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[01;32marpitmeher@arpitmeher-LOQ-15ARP9[00m:[01;34m~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[00m$ g++ -mavx emb.cpp -o embsudo perf stat -e instructions ./emb
+[?2004l
+
+Time WITH SIMD: 306 microseconds.
+ Performance counter stats for './emb':
+
+    44,729,061,078      instructions                                                          
+
+       4.430157926 seconds time elapsed
+
+       4.069129000 seconds user
+       0.359923000 seconds sys
+
+
+[?2004h]0;arpitmeher@arpitmeher-LOQ-15ARP9: ~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[01;32marpitmeher@arpitmeher-LOQ-15ARP9[00m:[01;34m~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[00m$ sudo perf stat -e instructions ./emb[12Pg++ -mavx emb.cpp -o emb
+[?2004l
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_prefetching[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:66:1:[m[K [01;35m[Kwarning: [m[Kno return statement in function returning non-void [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wreturn-type-Wreturn-type]8;;[m[K]
+   66 | [01;35m[K}[m[K
+      | [01;35m[K^[m[K
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_simd[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:83:22:[m[K [01;35m[Kwarning: [m[Kignoring attributes on template argument ‘[01m[K__m256[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wignored-attributes-Wignored-attributes]8;;[m[K]
+   83 |         vector<__m256[01;35m[K>[m[K simd_registers(chunk_width);
+      |                      [01;35m[K^[m[K
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_prefetching_simd[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:191:1:[m[K [01;35m[Kwarning: [m[Kno return statement in function returning non-void [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wreturn-type-Wreturn-type]8;;[m[K]
+  191 | [01;35m[K}[m[K
+      | [01;35m[K^[m[K
+[?2004h]0;arpitmeher@arpitmeher-LOQ-15ARP9: ~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[01;32marpitmeher@arpitmeher-LOQ-15ARP9[00m:[01;34m~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[00m$ g++ -mavx emb.cpp -o embsudo perf stat -e instructions ./emb
+[?2004l
+
+Time WITH SIMD: 386 microseconds.
+ Performance counter stats for './emb':
+
+    89,461,419,900      instructions                                                          
+
+       8.356230809 seconds time elapsed
+
+       7.596379000 seconds user
+       0.757838000 seconds sys
+
+
+[?2004h]0;arpitmeher@arpitmeher-LOQ-15ARP9: ~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[01;32marpitmeher@arpitmeher-LOQ-15ARP9[00m:[01;34m~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[00m$ sudo perf stat -e instructions ./emb[12Pg++ -mavx emb.cpp -o emb
+[?2004l
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_prefetching[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:66:1:[m[K [01;35m[Kwarning: [m[Kno return statement in function returning non-void [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wreturn-type-Wreturn-type]8;;[m[K]
+   66 | [01;35m[K}[m[K
+      | [01;35m[K^[m[K
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_simd[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:83:22:[m[K [01;35m[Kwarning: [m[Kignoring attributes on template argument ‘[01m[K__m256[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wignored-attributes-Wignored-attributes]8;;[m[K]
+   83 |         vector<__m256[01;35m[K>[m[K simd_registers(chunk_width);
+      |                      [01;35m[K^[m[K
+[01m[Kemb.cpp:[m[K In function ‘[01m[Klong long int[01;32m[K run_with_prefetching_simd[m[K(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)[m[K’:
+[01m[Kemb.cpp:191:1:[m[K [01;35m[Kwarning: [m[Kno return statement in function returning non-void [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wreturn-type-Wreturn-type]8;;[m[K]
+  191 | [01;35m[K}[m[K
+      | [01;35m[K^[m[K
+[?2004h]0;arpitmeher@arpitmeher-LOQ-15ARP9: ~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[01;32marpitmeher@arpitmeher-LOQ-15ARP9[00m:[01;34m~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[00m$ g++ -mavx emb.cpp -o embsudo perf stat -e instructions ./emb
+[?2004l
+
+Time WITH SIMD: 572 microseconds.
+ Performance counter stats for './emb':
+
+   179,016,344,387      instructions                                                          
+
+      17.625073353 seconds time elapsed
+
+      16.170679000 seconds user
+       1.450702000 seconds sys
+
+
+[?2004h]0;arpitmeher@arpitmeher-LOQ-15ARP9: ~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[01;32marpitmeher@arpitmeher-LOQ-15ARP9[00m:[01;34m~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2[00m$ exit
+[?2004l
+exit
+
+Script done on 2025-08-31 00:58:21+05:30 [COMMAND_EXIT_CODE="0"]

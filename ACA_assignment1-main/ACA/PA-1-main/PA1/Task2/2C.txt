@@ -1,0 +1,1467 @@
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 256 dim 128 table 10^6"
+simd 256 dim 128 table 10^6
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 398 microseconds.
+Time WITH software prefetching and SIMD: 199 microseconds.Speedup (with software prefetching and simd) = 2x
+
+ Performance counter stats for './emb':
+
+    45,124,569,820      instructions                                                            (45.44%)
+        28,049,971      L1-dcache-misses                                                        (45.44%)
+         3,293,491      cache-misses                                                            (45.45%)
+         1,608,166      l2_cache_req_stat.ls_rd_blk_c                                           (45.44%)
+           839,898      ls_any_fills_from_sys.mem_io_local                                        (45.45%)
+           212,528      ls_hw_pf_dc_fills.mem_io_local                                          (45.46%)
+    30,096,872,385      all_data_cache_accesses                                                 (45.46%)
+            13,408      ls_sw_pf_dc_fills.mem_io_local                                          (45.46%)
+        28,510,399      l2_cache_accesses_from_dc_misses                                        (45.47%)
+           779,241      l1_data_cache_fills_from_memory                                         (45.46%)
+           554,389      ls_dmnd_fills_from_sys.mem_io_local                                        (45.47%)
+
+       4.125219994 seconds time elapsed
+
+       3.866504000 seconds user
+       0.257966000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:155:22: warning: ignoring attributes on template argument ‘__m256’ [-Wignored-attributes]
+  155 |         vector<__m256> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 256 dim 256 table 10^6"
+simd 256 dim 256 table 10^6
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 606 microseconds.
+Time WITH software prefetching and SIMD: 273 microseconds.Speedup (with software prefetching and simd) = 2.21978x
+
+ Performance counter stats for './emb':
+
+    90,166,988,559      instructions                                                            (45.45%)
+        56,009,240      L1-dcache-misses                                                        (45.44%)
+         5,434,960      cache-misses                                                            (45.44%)
+         2,471,663      l2_cache_req_stat.ls_rd_blk_c                                           (45.44%)
+         1,019,447      ls_any_fills_from_sys.mem_io_local                                        (45.45%)
+           216,816      ls_hw_pf_dc_fills.mem_io_local                                          (45.46%)
+    60,217,379,599      all_data_cache_accesses                                                 (45.46%)
+            13,344      ls_sw_pf_dc_fills.mem_io_local                                          (45.46%)
+        56,475,822      l2_cache_accesses_from_dc_misses                                        (45.47%)
+         1,047,661      l1_data_cache_fills_from_memory                                         (45.46%)
+           787,279      ls_dmnd_fills_from_sys.mem_io_local                                        (45.45%)
+
+       7.809868640 seconds time elapsed
+
+       7.253451000 seconds user
+       0.554881000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 256 dim 128 table 10^7 prefetch = 8"
+simd 256 dim 128 table 10^7 prefetch = 8
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:155:22: warning: ignoring attributes on template argument ‘__m256’ [-Wignored-attributes]
+  155 |         vector<__m256> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 629 microseconds.
+Time WITH software prefetching and SIMD: 230 microseconds.Speedup (with software prefetching and simd) = 2.73478x
+
+ Performance counter stats for './emb':
+
+   450,791,506,180      instructions                                                            (45.45%)
+       279,305,306      L1-dcache-misses                                                        (45.45%)
+        23,401,461      cache-misses                                                            (45.46%)
+        10,353,219      l2_cache_req_stat.ls_rd_blk_c                                           (45.46%)
+         3,455,768      ls_any_fills_from_sys.mem_io_local                                        (45.46%)
+           789,946      ls_hw_pf_dc_fills.mem_io_local                                          (45.46%)
+   301,747,327,693      all_data_cache_accesses                                                 (45.46%)
+            42,721      ls_sw_pf_dc_fills.mem_io_local                                          (45.45%)
+       281,291,877      l2_cache_accesses_from_dc_misses                                        (45.45%)
+         3,407,363      l1_data_cache_fills_from_memory                                         (45.45%)
+         2,475,646      ls_dmnd_fills_from_sys.mem_io_local                                        (45.44%)
+
+      37.929768638 seconds time elapsed
+
+      35.837977000 seconds user
+       2.059366000 seconds sys
+
+
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 256 dim 128 table 10^6 prefetch = 16"
+simd 256 dim 128 table 10^6 prefetch = 16
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:155:22: warning: ignoring attributes on template argument ‘__m256’ [-Wignored-attributes]
+  155 |         vector<__m256> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 425 microseconds.
+Time WITH software prefetching and SIMD: 197 microseconds.Speedup (with software prefetching and simd) = 2.15736x
+
+ Performance counter stats for './emb':
+
+    45,106,787,644      instructions                                                            (45.41%)
+        28,038,098      L1-dcache-misses                                                        (45.42%)
+         2,770,652      cache-misses                                                            (45.44%)
+         1,186,260      l2_cache_req_stat.ls_rd_blk_c                                           (45.47%)
+           458,191      ls_any_fills_from_sys.mem_io_local                                        (45.49%)
+           146,212      ls_hw_pf_dc_fills.mem_io_local                                          (45.51%)
+    30,091,744,377      all_data_cache_accesses                                                 (45.50%)
+             3,120      ls_sw_pf_dc_fills.mem_io_local                                          (45.47%)
+        28,098,165      l2_cache_accesses_from_dc_misses                                        (45.45%)
+           523,903      l1_data_cache_fills_from_memory                                         (45.42%)
+           309,033      ls_dmnd_fills_from_sys.mem_io_local                                        (45.40%)
+
+       4.064857550 seconds time elapsed
+
+       3.791290000 seconds user
+       0.271877000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 256 dim 256 table 10^6 prefetch = 16"
+simd 256 dim 256 table 10^6 prefetch = 16
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:155:22: warning: ignoring attributes on template argument ‘__m256’ [-Wignored-attributes]
+  155 |         vector<__m256> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 598 microseconds.
+Time WITH software prefetching and SIMD: 310 microseconds.Speedup (with software prefetching and simd) = 1.92903x
+
+ Performance counter stats for './emb':
+
+    90,066,374,357      instructions                                                            (45.44%)
+        55,956,492      L1-dcache-misses                                                        (45.45%)
+         5,351,185      cache-misses                                                            (45.47%)
+         2,541,690      l2_cache_req_stat.ls_rd_blk_c                                           (45.48%)
+         1,026,614      ls_any_fills_from_sys.mem_io_local                                        (45.48%)
+           204,320      ls_hw_pf_dc_fills.mem_io_local                                          (45.47%)
+    60,390,987,936      all_data_cache_accesses                                                 (45.46%)
+            13,250      ls_sw_pf_dc_fills.mem_io_local                                          (45.45%)
+        56,027,540      l2_cache_accesses_from_dc_misses                                        (45.44%)
+         1,019,904      l1_data_cache_fills_from_memory                                         (45.44%)
+           753,699      ls_dmnd_fills_from_sys.mem_io_local                                        (45.43%)
+
+       7.945335755 seconds time elapsed
+
+       7.426681000 seconds user
+       0.515838000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 256 dim 128 table 10^7 prefetch = 16"
+simd 256 dim 128 table 10^7 prefetch = 16
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:155:22: warning: ignoring attributes on template argument ‘__m256’ [-Wignored-attributes]
+  155 |         vector<__m256> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 448 microseconds.
+Time WITH software prefetching and SIMD: 224 microseconds.Speedup (with software prefetching and simd) = 2x
+
+ Performance counter stats for './emb':
+
+   450,807,018,552      instructions                                                            (45.45%)
+       279,471,751      L1-dcache-misses                                                        (45.45%)
+        22,921,180      cache-misses                                                            (45.45%)
+        10,372,273      l2_cache_req_stat.ls_rd_blk_c                                           (45.44%)
+         3,425,070      ls_any_fills_from_sys.mem_io_local                                        (45.46%)
+           961,903      ls_hw_pf_dc_fills.mem_io_local                                          (45.46%)
+   301,754,512,866      all_data_cache_accesses                                                 (45.46%)
+            27,988      ls_sw_pf_dc_fills.mem_io_local                                          (45.46%)
+       281,599,645      l2_cache_accesses_from_dc_misses                                        (45.46%)
+         3,412,211      l1_data_cache_fills_from_memory                                         (45.45%)
+         2,370,042      ls_dmnd_fills_from_sys.mem_io_local                                        (45.45%)
+
+      38.620329546 seconds time elapsed
+
+      36.474911000 seconds user
+       2.095075000 seconds sys
+
+
+
+
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 256 dim 128 table 10^6 prefetch = 8 fill level = l2"
+simd 256 dim 128 table 10^6 prefetch = 8 fill level = l2
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:155:22: warning: ignoring attributes on template argument ‘__m256’ [-Wignored-attributes]
+  155 |         vector<__m256> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 423 microseconds.
+Time WITH software prefetching and SIMD: 214 microseconds.Speedup (with software prefetching and simd) = 1.97664x
+
+ Performance counter stats for './emb':
+
+    45,106,331,031      instructions                                                            (45.41%)
+        27,909,567      L1-dcache-misses                                                        (45.40%)
+         2,890,704      cache-misses                                                            (45.42%)
+         1,235,209      l2_cache_req_stat.ls_rd_blk_c                                           (45.45%)
+           443,335      ls_any_fills_from_sys.mem_io_local                                        (45.48%)
+            89,673      ls_hw_pf_dc_fills.mem_io_local                                          (45.49%)
+    30,081,308,151      all_data_cache_accesses                                                 (45.50%)
+             3,024      ls_sw_pf_dc_fills.mem_io_local                                          (45.50%)
+        28,329,419      l2_cache_accesses_from_dc_misses                                        (45.47%)
+           434,580      l1_data_cache_fills_from_memory                                         (45.45%)
+           307,096      ls_dmnd_fills_from_sys.mem_io_local                                        (45.44%)
+
+       4.079407358 seconds time elapsed
+
+       3.795556000 seconds user
+       0.281892000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 256 dim 256 table 10^6 prefetch = 8 fill level = l2"
+simd 256 dim 256 table 10^6 prefetch = 8 fill level = l2
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:155:22: warning: ignoring attributes on template argument ‘__m256’ [-Wignored-attributes]
+  155 |         vector<__m256> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 585 microseconds.
+Time WITH software prefetching and SIMD: 305 microseconds.Speedup (with software prefetching and simd) = 1.91803x
+
+ Performance counter stats for './emb':
+
+    90,127,424,814      instructions                                                            (45.45%)
+        57,600,258      L1-dcache-misses                                                        (45.46%)
+         6,007,748      cache-misses                                                            (45.47%)
+         3,092,903      l2_cache_req_stat.ls_rd_blk_c                                           (45.47%)
+         1,580,969      ls_any_fills_from_sys.mem_io_local                                        (45.48%)
+           353,117      ls_hw_pf_dc_fills.mem_io_local                                          (45.47%)
+    60,168,955,502      all_data_cache_accesses                                                 (45.45%)
+            33,642      ls_sw_pf_dc_fills.mem_io_local                                          (45.44%)
+        57,865,795      l2_cache_accesses_from_dc_misses                                        (45.44%)
+         1,591,938      l1_data_cache_fills_from_memory                                         (45.44%)
+         1,166,821      ls_dmnd_fills_from_sys.mem_io_local                                        (45.44%)
+
+       7.759012004 seconds time elapsed
+
+       7.231433000 seconds user
+       0.525886000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:155:22: warning: ignoring attributes on template argument ‘__m256’ [-Wignored-attributes]
+  155 |         vector<__m256> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 256 dim 128 table 10^7 prefetch = 8 fill level = l2"
+simd 256 dim 128 table 10^7 prefetch = 8 fill level = l2
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 442 microseconds.
+Time WITH software prefetching and SIMD: 222 microseconds.Speedup (with software prefetching and simd) = 1.99099x
+
+ Performance counter stats for './emb':
+
+   450,820,674,163      instructions                                                            (45.45%)
+       278,623,747      L1-dcache-misses                                                        (45.46%)
+        22,581,048      cache-misses                                                            (45.45%)
+        10,709,956      l2_cache_req_stat.ls_rd_blk_c                                           (45.45%)
+         4,003,875      ls_any_fills_from_sys.mem_io_local                                        (45.45%)
+         1,288,127      ls_hw_pf_dc_fills.mem_io_local                                          (45.45%)
+   301,897,478,034      all_data_cache_accesses                                                 (45.45%)
+            32,084      ls_sw_pf_dc_fills.mem_io_local                                          (45.45%)
+       280,849,898      l2_cache_accesses_from_dc_misses                                        (45.45%)
+         3,985,441      l1_data_cache_fills_from_memory                                         (45.46%)
+         2,627,462      ls_dmnd_fills_from_sys.mem_io_local                                        (45.46%)
+
+      38.116322551 seconds time elapsed
+
+      36.022217000 seconds user
+       2.077781000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 256 dim 128 table 10^6 prefetch = 16 fill level = l2"
+simd 256 dim 128 table 10^6 prefetch = 16 fill level = l2
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 256 dim 128 table 10^7 prefetch = 8 fill level = l2"
+simd 256 dim 128 table 10^7 prefetch = 8 fill level = l2
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:155:22: warning: ignoring attributes on template argument ‘__m256’ [-Wignored-attributes]
+  155 |         vector<__m256> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 256 dim 128 table 10^6 prefetch = 16 fill level = l2"
+simd 256 dim 128 table 10^6 prefetch = 16 fill level = l2
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 408 microseconds.
+Time WITH software prefetching and SIMD: 204 microseconds.Speedup (with software prefetching and simd) = 2x
+
+ Performance counter stats for './emb':
+
+    45,102,440,328      instructions                                                            (45.39%)
+        27,996,928      L1-dcache-misses                                                        (45.40%)
+         3,467,765      cache-misses                                                            (45.43%)
+         2,016,348      l2_cache_req_stat.ls_rd_blk_c                                           (45.46%)
+         1,235,250      ls_any_fills_from_sys.mem_io_local                                        (45.49%)
+           247,928      ls_hw_pf_dc_fills.mem_io_local                                          (45.50%)
+    30,069,769,048      all_data_cache_accesses                                                 (45.51%)
+            30,430      ls_sw_pf_dc_fills.mem_io_local                                          (45.50%)
+        28,423,420      l2_cache_accesses_from_dc_misses                                        (45.47%)
+         1,277,797      l1_data_cache_fills_from_memory                                         (45.44%)
+         1,008,935      ls_dmnd_fills_from_sys.mem_io_local                                        (45.42%)
+
+       4.122782985 seconds time elapsed
+
+       3.848249000 seconds user
+       0.273017000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 256 dim 256 table 10^6 prefetch = 16 fill level = l2"
+simd 256 dim 256 table 10^6 prefetch = 16 fill level = l2
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:155:22: warning: ignoring attributes on template argument ‘__m256’ [-Wignored-attributes]
+  155 |         vector<__m256> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 578 microseconds.
+Time WITH software prefetching and SIMD: 310 microseconds.Speedup (with software prefetching and simd) = 1.86452x
+
+ Performance counter stats for './emb':
+
+    90,193,068,909      instructions                                                            (45.45%)
+       632,040,018      L1-dcache-misses                                                        (45.45%)
+         6,465,377      cache-misses                                                            (45.45%)
+         3,337,576      l2_cache_req_stat.ls_rd_blk_c                                           (45.45%)
+         1,804,344      ls_any_fills_from_sys.mem_io_local                                        (45.45%)
+           397,601      ls_hw_pf_dc_fills.mem_io_local                                          (45.46%)
+    60,855,999,512      all_data_cache_accesses                                                 (45.46%)
+            42,025      ls_sw_pf_dc_fills.mem_io_local                                          (45.46%)
+       631,669,435      l2_cache_accesses_from_dc_misses                                        (45.46%)
+         1,798,359      l1_data_cache_fills_from_memory                                         (45.46%)
+         1,364,746      ls_dmnd_fills_from_sys.mem_io_local                                        (45.46%)
+
+       8.469987627 seconds time elapsed
+
+       7.955894000 seconds user
+       0.509736000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 256 dim 128 table 10^7 prefetch = 16 fill level = l2"
+simd 256 dim 128 table 10^7 prefetch = 16 fill level = l2
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:155:22: warning: ignoring attributes on template argument ‘__m256’ [-Wignored-attributes]
+  155 |         vector<__m256> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 456 microseconds.
+Time WITH software prefetching and SIMD: 252 microseconds.Speedup (with software prefetching and simd) = 1.80952x
+
+ Performance counter stats for './emb':
+
+   450,759,218,751      instructions                                                            (45.45%)
+       279,288,221      L1-dcache-misses                                                        (45.46%)
+        20,484,367      cache-misses                                                            (45.46%)
+         9,369,751      l2_cache_req_stat.ls_rd_blk_c                                           (45.46%)
+         2,743,275      ls_any_fills_from_sys.mem_io_local                                        (45.46%)
+           593,308      ls_hw_pf_dc_fills.mem_io_local                                          (45.45%)
+   301,785,134,284      all_data_cache_accesses                                                 (45.45%)
+            14,900      ls_sw_pf_dc_fills.mem_io_local                                          (45.45%)
+       281,354,216      l2_cache_accesses_from_dc_misses                                        (45.45%)
+         2,668,653      l1_data_cache_fills_from_memory                                         (45.45%)
+         1,978,715      ls_dmnd_fills_from_sys.mem_io_local                                        (45.46%)
+
+      37.948538764 seconds time elapsed
+
+      35.907126000 seconds user
+       2.034950000 seconds sys
+
+
+
+
+
+
+
+
+
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 256 dim 128 table 10^6 prefetch = 8 fill level = l3"
+simd 256 dim 128 table 10^6 prefetch = 8 fill level = l3
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:155:22: warning: ignoring attributes on template argument ‘__m256’ [-Wignored-attributes]
+  155 |         vector<__m256> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 414 microseconds.
+Time WITH software prefetching and SIMD: 183 microseconds.Speedup (with software prefetching and simd) = 2.2623x
+
+ Performance counter stats for './emb':
+
+    45,058,005,919      instructions                                                            (45.45%)
+        28,658,858      L1-dcache-misses                                                        (45.44%)
+         4,118,232      cache-misses                                                            (45.47%)
+         2,227,348      l2_cache_req_stat.ls_rd_blk_c                                           (45.48%)
+         1,280,304      ls_any_fills_from_sys.mem_io_local                                        (45.47%)
+           245,389      ls_hw_pf_dc_fills.mem_io_local                                          (45.47%)
+    30,087,214,067      all_data_cache_accesses                                                 (45.47%)
+            32,675      ls_sw_pf_dc_fills.mem_io_local                                          (45.45%)
+        29,038,745      l2_cache_accesses_from_dc_misses                                        (45.44%)
+         1,273,466      l1_data_cache_fills_from_memory                                         (45.45%)
+           982,551      ls_dmnd_fills_from_sys.mem_io_local                                        (45.42%)
+
+       4.040783694 seconds time elapsed
+
+       3.735938000 seconds user
+       0.302075000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 256 dim 256 table 10^6 prefetch = 8 fill level = l3"
+simd 256 dim 256 table 10^6 prefetch = 8 fill level = l3
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:155:22: warning: ignoring attributes on template argument ‘__m256’ [-Wignored-attributes]
+  155 |         vector<__m256> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 596 microseconds.
+Time WITH software prefetching and SIMD: 286 microseconds.Speedup (with software prefetching and simd) = 2.08392x
+
+ Performance counter stats for './emb':
+
+    90,133,261,099      instructions                                                            (45.46%)
+        56,136,607      L1-dcache-misses                                                        (45.46%)
+         6,222,173      cache-misses                                                            (45.47%)
+         3,147,379      l2_cache_req_stat.ls_rd_blk_c                                           (45.47%)
+         1,517,885      ls_any_fills_from_sys.mem_io_local                                        (45.47%)
+           334,617      ls_hw_pf_dc_fills.mem_io_local                                          (45.45%)
+    60,199,066,823      all_data_cache_accesses                                                 (45.45%)
+            27,799      ls_sw_pf_dc_fills.mem_io_local                                          (45.44%)
+        56,425,009      l2_cache_accesses_from_dc_misses                                        (45.44%)
+         1,551,001      l1_data_cache_fills_from_memory                                         (45.44%)
+         1,159,447      ls_dmnd_fills_from_sys.mem_io_local                                        (45.45%)
+
+       7.801878770 seconds time elapsed
+
+       7.248701000 seconds user
+       0.552977000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 256 dim 128 table 10^7 prefetch = 8 fill level = l3"
+simd 256 dim 128 table 10^7 prefetch = 8 fill level = l3
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:155:22: warning: ignoring attributes on template argument ‘__m256’ [-Wignored-attributes]
+  155 |         vector<__m256> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 460 microseconds.
+Time WITH software prefetching and SIMD: 219 microseconds.Speedup (with software prefetching and simd) = 2.10046x
+
+ Performance counter stats for './emb':
+
+   450,704,318,783      instructions                                                            (45.45%)
+       276,635,172      L1-dcache-misses                                                        (45.45%)
+        21,089,525      cache-misses                                                            (45.46%)
+        10,134,435      l2_cache_req_stat.ls_rd_blk_c                                           (45.46%)
+         3,742,394      ls_any_fills_from_sys.mem_io_local                                        (45.46%)
+         1,268,619      ls_hw_pf_dc_fills.mem_io_local                                          (45.46%)
+   303,362,493,241      all_data_cache_accesses                                                 (45.46%)
+            34,331      ls_sw_pf_dc_fills.mem_io_local                                          (45.45%)
+       278,569,797      l2_cache_accesses_from_dc_misses                                        (45.45%)
+         3,688,155      l1_data_cache_fills_from_memory                                         (45.45%)
+         2,311,869      ls_dmnd_fills_from_sys.mem_io_local                                        (45.45%)
+
+      38.801891240 seconds time elapsed
+
+      36.751669000 seconds user
+       2.046814000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 256 dim 128 table 10^6 prefetch = 16 fill level = l3"
+simd 256 dim 128 table 10^6 prefetch = 16 fill level = l3
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:155:22: warning: ignoring attributes on template argument ‘__m256’ [-Wignored-attributes]
+  155 |         vector<__m256> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 403 microseconds.
+Time WITH software prefetching and SIMD: 211 microseconds.Speedup (with software prefetching and simd) = 1.90995x
+
+ Performance counter stats for './emb':
+
+    45,083,685,297      instructions                                                            (45.43%)
+        28,442,261      L1-dcache-misses                                                        (45.42%)
+         3,950,895      cache-misses                                                            (45.44%)
+         2,215,496      l2_cache_req_stat.ls_rd_blk_c                                           (45.43%)
+         1,352,835      ls_any_fills_from_sys.mem_io_local                                        (45.45%)
+           255,610      ls_hw_pf_dc_fills.mem_io_local                                          (45.48%)
+    30,075,449,146      all_data_cache_accesses                                                 (45.48%)
+            32,237      ls_sw_pf_dc_fills.mem_io_local                                          (45.48%)
+        28,540,430      l2_cache_accesses_from_dc_misses                                        (45.47%)
+         1,348,052      l1_data_cache_fills_from_memory                                         (45.48%)
+         1,028,165      ls_dmnd_fills_from_sys.mem_io_local                                        (45.46%)
+
+       4.013851584 seconds time elapsed
+
+       3.740293000 seconds user
+       0.273021000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 256 dim 256 table 10^6 prefetch = 16 fill level = l3"
+simd 256 dim 256 table 10^6 prefetch = 16 fill level = l3
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:155:22: warning: ignoring attributes on template argument ‘__m256’ [-Wignored-attributes]
+  155 |         vector<__m256> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 600 microseconds.
+Time WITH software prefetching and SIMD: 279 microseconds.Speedup (with software prefetching and simd) = 2.15054x
+
+ Performance counter stats for './emb':
+
+    90,168,520,876      instructions                                                            (45.44%)
+        55,706,715      L1-dcache-misses                                                        (45.45%)
+         5,142,838      cache-misses                                                            (45.46%)
+         2,438,744      l2_cache_req_stat.ls_rd_blk_c                                           (45.48%)
+         1,023,186      ls_any_fills_from_sys.mem_io_local                                        (45.48%)
+           249,358      ls_hw_pf_dc_fills.mem_io_local                                          (45.48%)
+    60,246,161,491      all_data_cache_accesses                                                 (45.46%)
+             9,526      ls_sw_pf_dc_fills.mem_io_local                                          (45.45%)
+        56,394,755      l2_cache_accesses_from_dc_misses                                        (45.44%)
+           932,882      l1_data_cache_fills_from_memory                                         (45.44%)
+           706,411      ls_dmnd_fills_from_sys.mem_io_local                                        (45.43%)
+
+       7.693032625 seconds time elapsed
+
+       7.188352000 seconds user
+       0.503954000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 256 dim 128 table 10^7 prefetch = 16 fill level = l3"
+simd 256 dim 128 table 10^7 prefetch = 16 fill level = l3
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:155:22: warning: ignoring attributes on template argument ‘__m256’ [-Wignored-attributes]
+  155 |         vector<__m256> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 440 microseconds.
+Time WITH software prefetching and SIMD: 249 microseconds.Speedup (with software prefetching and simd) = 1.76707x
+
+ Performance counter stats for './emb':
+
+   450,841,615,470      instructions                                                            (45.46%)
+       281,593,096      L1-dcache-misses                                                        (45.47%)
+        23,095,071      cache-misses                                                            (45.46%)
+        10,429,811      l2_cache_req_stat.ls_rd_blk_c                                           (45.46%)
+         2,920,846      ls_any_fills_from_sys.mem_io_local                                        (45.45%)
+           797,237      ls_hw_pf_dc_fills.mem_io_local                                          (45.45%)
+   301,809,057,390      all_data_cache_accesses                                                 (45.45%)
+            21,435      ls_sw_pf_dc_fills.mem_io_local                                          (45.44%)
+       283,532,649      l2_cache_accesses_from_dc_misses                                        (45.45%)
+         2,831,558      l1_data_cache_fills_from_memory                                         (45.46%)
+         1,956,792      ls_dmnd_fills_from_sys.mem_io_local                                        (45.47%)
+
+      38.807197650 seconds time elapsed
+
+      36.721443000 seconds user
+       2.048136000 seconds sys
+       
+       
+       
+       
+       
+       
+       
+       
+       
+       
+       rpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 128 dim 128 table 10^6 prefetch = 8 fill level = l1"
+simd 128 dim 128 table 10^6 prefetch = 8 fill level = l1
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:193:22: warning: ignoring attributes on template argument ‘__m128’ [-Wignored-attributes]
+  193 |         vector<__m128> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 416 microseconds.
+Time WITH software prefetching and SIMD: 262 microseconds.Speedup (with software prefetching and simd) = 1.58779x
+
+ Performance counter stats for './emb':
+
+    45,078,791,838      instructions                                                            (45.38%)
+        28,443,923      L1-dcache-misses                                                        (45.41%)
+         3,400,504      cache-misses                                                            (45.47%)
+         1,642,599      l2_cache_req_stat.ls_rd_blk_c                                           (45.47%)
+           745,834      ls_any_fills_from_sys.mem_io_local                                        (45.49%)
+           174,868      ls_hw_pf_dc_fills.mem_io_local                                          (45.49%)
+    30,892,061,540      all_data_cache_accesses                                                 (45.53%)
+            12,958      ls_sw_pf_dc_fills.mem_io_local                                          (45.47%)
+        28,666,414      l2_cache_accesses_from_dc_misses                                        (45.45%)
+           763,918      l1_data_cache_fills_from_memory                                         (45.42%)
+           551,138      ls_dmnd_fills_from_sys.mem_io_local                                        (45.42%)
+
+       4.503276660 seconds time elapsed
+
+       4.217438000 seconds user
+       0.278028000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 128 dim 256 table 10^6 prefetch = 8 fill level = l1"
+simd 128 dim 256 table 10^6 prefetch = 8 fill level = l1
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:193:22: warning: ignoring attributes on template argument ‘__m128’ [-Wignored-attributes]
+  193 |         vector<__m128> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 581 microseconds.
+Time WITH software prefetching and SIMD: 417 microseconds.Speedup (with software prefetching and simd) = 1.39329x
+
+ Performance counter stats for './emb':
+
+    90,178,533,514      instructions                                                            (45.43%)
+        57,456,428      L1-dcache-misses                                                        (45.44%)
+         5,421,793      cache-misses                                                            (45.45%)
+         2,402,228      l2_cache_req_stat.ls_rd_blk_c                                           (45.46%)
+           828,174      ls_any_fills_from_sys.mem_io_local                                        (45.47%)
+           187,304      ls_hw_pf_dc_fills.mem_io_local                                          (45.47%)
+    61,122,700,169      all_data_cache_accesses                                                 (45.48%)
+             4,776      ls_sw_pf_dc_fills.mem_io_local                                          (45.47%)
+        57,464,061      l2_cache_accesses_from_dc_misses                                        (45.45%)
+           749,510      l1_data_cache_fills_from_memory                                         (45.44%)
+           585,945      ls_dmnd_fills_from_sys.mem_io_local                                        (45.44%)
+
+       8.313930663 seconds time elapsed
+
+       7.800139000 seconds user
+       0.508878000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:193:22: warning: ignoring attributes on template argument ‘__m128’ [-Wignored-attributes]
+  193 |         vector<__m128> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 128 dim 128 table 10^7 prefetch = 8 fill level = l1"
+simd 128 dim 128 table 10^7 prefetch = 8 fill level = l1
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 454 microseconds.
+Time WITH software prefetching and SIMD: 265 microseconds.Speedup (with software prefetching and simd) = 1.71321x
+
+ Performance counter stats for './emb':
+
+   450,797,488,851      instructions                                                            (45.45%)
+       279,506,524      L1-dcache-misses                                                        (45.45%)
+        21,743,989      cache-misses                                                            (45.46%)
+        10,268,246      l2_cache_req_stat.ls_rd_blk_c                                           (45.46%)
+         3,324,643      ls_any_fills_from_sys.mem_io_local                                        (45.46%)
+           988,709      ls_hw_pf_dc_fills.mem_io_local                                          (45.47%)
+   309,308,132,662      all_data_cache_accesses                                                 (45.46%)
+            24,493      ls_sw_pf_dc_fills.mem_io_local                                          (45.46%)
+       281,266,397      l2_cache_accesses_from_dc_misses                                        (45.45%)
+         3,212,364      l1_data_cache_fills_from_memory                                         (45.45%)
+         2,179,227      ls_dmnd_fills_from_sys.mem_io_local                                        (45.45%)
+
+      41.386657767 seconds time elapsed
+
+      39.273628000 seconds user
+       2.099819000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 128 dim 128 table 10^6 prefetch = 16 fill level = l1"
+simd 128 dim 128 table 10^6 prefetch = 16 fill level = l1
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:193:22: warning: ignoring attributes on template argument ‘__m128’ [-Wignored-attributes]
+  193 |         vector<__m128> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 399 microseconds.
+Time WITH software prefetching and SIMD: 252 microseconds.Speedup (with software prefetching and simd) = 1.58333x
+
+ Performance counter stats for './emb':
+
+    45,116,411,110      instructions                                                            (45.44%)
+        28,337,826      L1-dcache-misses                                                        (45.44%)
+         3,462,935      cache-misses                                                            (45.45%)
+         1,851,974      l2_cache_req_stat.ls_rd_blk_c                                           (45.45%)
+           934,921      ls_any_fills_from_sys.mem_io_local                                        (45.46%)
+           161,497      ls_hw_pf_dc_fills.mem_io_local                                          (45.47%)
+    30,917,440,726      all_data_cache_accesses                                                 (45.46%)
+            19,802      ls_sw_pf_dc_fills.mem_io_local                                          (45.46%)
+        28,823,665      l2_cache_accesses_from_dc_misses                                        (45.46%)
+         1,012,629      l1_data_cache_fills_from_memory                                         (45.46%)
+           760,308      ls_dmnd_fills_from_sys.mem_io_local                                        (45.44%)
+
+       4.432803457 seconds time elapsed
+
+       4.137803000 seconds user
+       0.293914000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 128 dim 256 table 10^6 prefetch = 16 fill level = l1"
+simd 128 dim 256 table 10^6 prefetch = 16 fill level = l1
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:193:22: warning: ignoring attributes on template argument ‘__m128’ [-Wignored-attributes]
+  193 |         vector<__m128> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 603 microseconds.
+Time WITH software prefetching and SIMD: 399 microseconds.Speedup (with software prefetching and simd) = 1.51128x
+
+ Performance counter stats for './emb':
+
+    90,156,272,870      instructions                                                            (45.43%)
+        56,614,536      L1-dcache-misses                                                        (45.44%)
+         5,357,075      cache-misses                                                            (45.46%)
+         2,465,712      l2_cache_req_stat.ls_rd_blk_c                                           (45.48%)
+           838,796      ls_any_fills_from_sys.mem_io_local                                        (45.48%)
+           128,547      ls_hw_pf_dc_fills.mem_io_local                                          (45.47%)
+    61,103,709,805      all_data_cache_accesses                                                 (45.46%)
+             5,340      ls_sw_pf_dc_fills.mem_io_local                                          (45.46%)
+        56,741,562      l2_cache_accesses_from_dc_misses                                        (45.44%)
+           734,553      l1_data_cache_fills_from_memory                                         (45.44%)
+           607,594      ls_dmnd_fills_from_sys.mem_io_local                                        (45.44%)
+
+       8.279646576 seconds time elapsed
+
+       7.736195000 seconds user
+       0.535736000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 128 dim 128 table 10^7 prefetch = 16 fill level = l1"
+simd 128 dim 128 table 10^7 prefetch = 16 fill level = l1
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:193:22: warning: ignoring attributes on template argument ‘__m128’ [-Wignored-attributes]
+  193 |         vector<__m128> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 439 microseconds.
+Time WITH software prefetching and SIMD: 271 microseconds.Speedup (with software prefetching and simd) = 1.61993x
+
+ Performance counter stats for './emb':
+
+   450,799,601,029      instructions                                                            (45.46%)
+       282,765,167      L1-dcache-misses                                                        (45.45%)
+        22,194,117      cache-misses                                                            (45.45%)
+        10,093,126      l2_cache_req_stat.ls_rd_blk_c                                           (45.46%)
+         3,143,916      ls_any_fills_from_sys.mem_io_local                                        (45.45%)
+           700,940      ls_hw_pf_dc_fills.mem_io_local                                          (45.45%)
+   308,917,779,344      all_data_cache_accesses                                                 (45.45%)
+            33,570      ls_sw_pf_dc_fills.mem_io_local                                          (45.46%)
+       285,003,132      l2_cache_accesses_from_dc_misses                                        (45.45%)
+         3,153,132      l1_data_cache_fills_from_memory                                         (45.46%)
+         2,331,389      ls_dmnd_fills_from_sys.mem_io_local                                        (45.46%)
+
+      41.461245583 seconds time elapsed
+
+      39.370940000 seconds user
+       2.083732000 seconds sys
+       
+       
+       
+       
+       
+       
+       
+       
+       
+       
+       arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 128 dim 128 table 10^6 prefetch = 8 fill level = l2"
+simd 128 dim 128 table 10^6 prefetch = 8 fill level = l2
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:193:22: warning: ignoring attributes on template argument ‘__m128’ [-Wignored-attributes]
+  193 |         vector<__m128> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 410 microseconds.
+Time WITH software prefetching and SIMD: 298 microseconds.Speedup (with software prefetching and simd) = 1.37584x
+
+ Performance counter stats for './emb':
+
+    45,080,679,425      instructions                                                            (45.43%)
+        28,438,829      L1-dcache-misses                                                        (45.44%)
+         3,299,179      cache-misses                                                            (45.47%)
+         1,615,153      l2_cache_req_stat.ls_rd_blk_c                                           (45.49%)
+           752,276      ls_any_fills_from_sys.mem_io_local                                        (45.51%)
+           188,380      ls_hw_pf_dc_fills.mem_io_local                                          (45.50%)
+    31,091,981,762      all_data_cache_accesses                                                 (45.47%)
+            11,761      ls_sw_pf_dc_fills.mem_io_local                                          (45.45%)
+        28,659,948      l2_cache_accesses_from_dc_misses                                        (45.43%)
+           789,389      l1_data_cache_fills_from_memory                                         (45.41%)
+           527,108      ls_dmnd_fills_from_sys.mem_io_local                                        (45.39%)
+
+       4.462281672 seconds time elapsed
+
+       4.169500000 seconds user
+       0.289895000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 128 dim 256 table 10^6 prefetch = 8 fill level = l2"
+simd 128 dim 256 table 10^6 prefetch = 8 fill level = l2
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:193:22: warning: ignoring attributes on template argument ‘__m128’ [-Wignored-attributes]
+  193 |         vector<__m128> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 581 microseconds.
+Time WITH software prefetching and SIMD: 413 microseconds.Speedup (with software prefetching and simd) = 1.40678x
+
+ Performance counter stats for './emb':
+
+    90,175,775,079      instructions                                                            (45.44%)
+        56,290,338      L1-dcache-misses                                                        (45.44%)
+         5,626,159      cache-misses                                                            (45.44%)
+         2,872,175      l2_cache_req_stat.ls_rd_blk_c                                           (45.45%)
+         1,338,467      ls_any_fills_from_sys.mem_io_local                                        (45.46%)
+           347,028      ls_hw_pf_dc_fills.mem_io_local                                          (45.47%)
+    61,032,173,421      all_data_cache_accesses                                                 (45.47%)
+            18,893      ls_sw_pf_dc_fills.mem_io_local                                          (45.46%)
+        56,760,678      l2_cache_accesses_from_dc_misses                                        (45.47%)
+         1,250,699      l1_data_cache_fills_from_memory                                         (45.46%)
+           896,817      ls_dmnd_fills_from_sys.mem_io_local                                        (45.45%)
+
+       8.259237422 seconds time elapsed
+
+       7.729051000 seconds user
+       0.528935000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 128 dim 128 table 10^7 prefetch = 8 fill level = l2"
+simd 128 dim 128 table 10^7 prefetch = 8 fill level = l2
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:193:22: warning: ignoring attributes on template argument ‘__m128’ [-Wignored-attributes]
+  193 |         vector<__m128> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 430 microseconds.
+Time WITH software prefetching and SIMD: 284 microseconds.Speedup (with software prefetching and simd) = 1.51408x
+
+ Performance counter stats for './emb':
+
+   450,893,641,969      instructions                                                            (45.45%)
+       282,045,980      L1-dcache-misses                                                        (45.45%)
+        22,478,902      cache-misses                                                            (45.45%)
+        10,363,457      l2_cache_req_stat.ls_rd_blk_c                                           (45.45%)
+         3,353,425      ls_any_fills_from_sys.mem_io_local                                        (45.45%)
+           996,698      ls_hw_pf_dc_fills.mem_io_local                                          (45.45%)
+   308,323,498,324      all_data_cache_accesses                                                 (45.46%)
+            26,216      ls_sw_pf_dc_fills.mem_io_local                                          (45.46%)
+       283,914,756      l2_cache_accesses_from_dc_misses                                        (45.46%)
+         3,282,233      l1_data_cache_fills_from_memory                                         (45.46%)
+         2,170,109      ls_dmnd_fills_from_sys.mem_io_local                                        (45.45%)
+
+      41.364237419 seconds time elapsed
+
+      39.313243000 seconds user
+       2.030805000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 128 dim 128 table 10^6 prefetch = 16 fill level = l2"
+simd 128 dim 128 table 10^6 prefetch = 16 fill level = l2
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:193:22: warning: ignoring attributes on template argument ‘__m128’ [-Wignored-attributes]
+  193 |         vector<__m128> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 409 microseconds.
+Time WITH software prefetching and SIMD: 258 microseconds.Speedup (with software prefetching and simd) = 1.58527x
+
+ Performance counter stats for './emb':
+
+    45,118,802,820      instructions                                                            (45.45%)
+        28,892,521      L1-dcache-misses                                                        (45.42%)
+         4,832,952      cache-misses                                                            (45.41%)
+         2,721,703      l2_cache_req_stat.ls_rd_blk_c                                           (45.42%)
+         1,705,082      ls_any_fills_from_sys.mem_io_local                                        (45.45%)
+           323,946      ls_hw_pf_dc_fills.mem_io_local                                          (45.46%)
+    31,059,276,831      all_data_cache_accesses                                                 (45.47%)
+            38,966      ls_sw_pf_dc_fills.mem_io_local                                          (45.48%)
+        29,386,403      l2_cache_accesses_from_dc_misses                                        (45.49%)
+         1,816,984      l1_data_cache_fills_from_memory                                         (45.49%)
+         1,412,338      ls_dmnd_fills_from_sys.mem_io_local                                        (45.47%)
+
+       4.996362013 seconds time elapsed
+
+       4.616241000 seconds user
+       0.374857000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 128 dim 256 table 10^6 prefetch = 16 fill level = l2"
+simd 128 dim 256 table 10^6 prefetch = 16 fill level = l2
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:193:22: warning: ignoring attributes on template argument ‘__m128’ [-Wignored-attributes]
+  193 |         vector<__m128> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 620 microseconds.
+Time WITH software prefetching and SIMD: 417 microseconds.Speedup (with software prefetching and simd) = 1.48681x
+
+ Performance counter stats for './emb':
+
+    90,180,611,849      instructions                                                            (45.46%)
+        56,896,149      L1-dcache-misses                                                        (45.46%)
+         6,510,447      cache-misses                                                            (45.46%)
+         2,559,578      l2_cache_req_stat.ls_rd_blk_c                                           (45.46%)
+           734,613      ls_any_fills_from_sys.mem_io_local                                        (45.46%)
+           263,793      ls_hw_pf_dc_fills.mem_io_local                                          (45.45%)
+    61,216,033,710      all_data_cache_accesses                                                 (45.45%)
+            13,620      ls_sw_pf_dc_fills.mem_io_local                                          (45.45%)
+        57,558,670      l2_cache_accesses_from_dc_misses                                        (45.45%)
+           706,792      l1_data_cache_fills_from_memory                                         (45.45%)
+           388,348      ls_dmnd_fills_from_sys.mem_io_local                                        (45.45%)
+
+       9.419813568 seconds time elapsed
+
+       8.667080000 seconds user
+       0.747834000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 128 dim 128 table 10^7 prefetch = 16 fill level = l2"
+simd 128 dim 128 table 10^7 prefetch = 16 fill level = l2
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:193:22: warning: ignoring attributes on template argument ‘__m128’ [-Wignored-attributes]
+  193 |         vector<__m128> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 449 microseconds.
+Time WITH software prefetching and SIMD: 284 microseconds.Speedup (with software prefetching and simd) = 1.58099x
+
+ Performance counter stats for './emb':
+
+   450,712,519,600      instructions                                                            (45.45%)
+       294,038,321      L1-dcache-misses                                                        (45.46%)
+        22,018,891      cache-misses                                                            (45.46%)
+         9,812,087      l2_cache_req_stat.ls_rd_blk_c                                           (45.46%)
+         2,696,905      ls_any_fills_from_sys.mem_io_local                                        (45.46%)
+         1,057,095      ls_hw_pf_dc_fills.mem_io_local                                          (45.46%)
+   308,957,693,978      all_data_cache_accesses                                                 (45.45%)
+            30,664      ls_sw_pf_dc_fills.mem_io_local                                          (45.45%)
+       296,196,692      l2_cache_accesses_from_dc_misses                                        (45.45%)
+         2,780,134      l1_data_cache_fills_from_memory                                         (45.45%)
+         1,565,924      ls_dmnd_fills_from_sys.mem_io_local                                        (45.45%)
+
+      43.367611710 seconds time elapsed
+
+      40.929935000 seconds user
+       2.429580000 seconds sys
+
+
+
+
+
+
+
+
+
+pitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 128 dim 128 table 10^6 prefetch = 8 fill level = l3"
+simd 128 dim 128 table 10^6 prefetch = 8 fill level = l3
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:193:22: warning: ignoring attributes on template argument ‘__m128’ [-Wignored-attributes]
+  193 |         vector<__m128> simd_registers(chunk_width);
+      |                      ^
+^[[Aarpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 409 microseconds.
+Time WITH software prefetching and SIMD: 292 microseconds.Speedup (with software prefetching and simd) = 1.40068x
+
+ Performance counter stats for './emb':
+
+    45,084,629,222      instructions                                                            (45.43%)
+        28,514,520      L1-dcache-misses                                                        (45.45%)
+         3,305,303      cache-misses                                                            (45.47%)
+         1,548,873      l2_cache_req_stat.ls_rd_blk_c                                           (45.49%)
+           622,628      ls_any_fills_from_sys.mem_io_local                                        (45.50%)
+           207,740      ls_hw_pf_dc_fills.mem_io_local                                          (45.49%)
+    30,800,587,492      all_data_cache_accesses                                                 (45.47%)
+            11,314      ls_sw_pf_dc_fills.mem_io_local                                          (45.45%)
+        28,844,043      l2_cache_accesses_from_dc_misses                                        (45.42%)
+           620,265      l1_data_cache_fills_from_memory                                         (45.42%)
+           385,889      ls_dmnd_fills_from_sys.mem_io_local                                        (45.41%)
+
+       4.746012980 seconds time elapsed
+
+       4.379274000 seconds user
+       0.364856000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 128 dim 256 table 10^6 prefetch = 8 fill level = l3"
+simd 128 dim 256 table 10^6 prefetch = 8 fill level = l3
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:193:22: warning: ignoring attributes on template argument ‘__m128’ [-Wignored-attributes]
+  193 |         vector<__m128> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 615 microseconds.
+Time WITH software prefetching and SIMD: 424 microseconds.Speedup (with software prefetching and simd) = 1.45047x
+
+ Performance counter stats for './emb':
+
+    90,191,338,780      instructions                                                            (45.45%)
+        64,140,675      L1-dcache-misses                                                        (45.45%)
+         6,132,851      cache-misses                                                            (45.45%)
+         2,595,857      l2_cache_req_stat.ls_rd_blk_c                                           (45.45%)
+           917,400      ls_any_fills_from_sys.mem_io_local                                        (45.45%)
+           263,868      ls_hw_pf_dc_fills.mem_io_local                                          (45.45%)
+    61,176,411,003      all_data_cache_accesses                                                 (45.46%)
+            19,582      ls_sw_pf_dc_fills.mem_io_local                                          (45.46%)
+        64,592,044      l2_cache_accesses_from_dc_misses                                        (45.46%)
+           877,637      l1_data_cache_fills_from_memory                                         (45.45%)
+           580,557      ls_dmnd_fills_from_sys.mem_io_local                                        (45.45%)
+
+       8.943747211 seconds time elapsed
+
+       8.203165000 seconds user
+       0.736745000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 128 dim 128 table 10^7 prefetch = 8 fill level = l3"
+simd 128 dim 128 table 10^7 prefetch = 8 fill level = l3
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:193:22: warning: ignoring attributes on template argument ‘__m128’ [-Wignored-attributes]
+  193 |         vector<__m128> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 433 microseconds.
+Time WITH software prefetching and SIMD: 297 microseconds.Speedup (with software prefetching and simd) = 1.45791x
+
+ Performance counter stats for './emb':
+
+   450,716,196,745      instructions                                                            (45.46%)
+       277,879,432      L1-dcache-misses                                                        (45.46%)
+        20,098,138      cache-misses                                                            (45.46%)
+         8,907,336      l2_cache_req_stat.ls_rd_blk_c                                           (45.46%)
+         2,044,206      ls_any_fills_from_sys.mem_io_local                                        (45.46%)
+           822,723      ls_hw_pf_dc_fills.mem_io_local                                          (45.46%)
+   309,158,248,779      all_data_cache_accesses                                                 (45.45%)
+            16,729      ls_sw_pf_dc_fills.mem_io_local                                          (45.45%)
+       279,230,214      l2_cache_accesses_from_dc_misses                                        (45.45%)
+         2,042,518      l1_data_cache_fills_from_memory                                         (45.45%)
+         1,094,251      ls_dmnd_fills_from_sys.mem_io_local                                        (45.45%)
+
+      42.277260424 seconds time elapsed
+
+      39.852907000 seconds user
+       2.401909000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 128 dim 128 table 10^6 prefetch = 16 fill level = l3"
+simd 128 dim 128 table 10^6 prefetch = 16 fill level = l3
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:193:22: warning: ignoring attributes on template argument ‘__m128’ [-Wignored-attributes]
+  193 |         vector<__m128> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 403 microseconds.
+Time WITH software prefetching and SIMD: 264 microseconds.Speedup (with software prefetching and simd) = 1.52652x
+
+ Performance counter stats for './emb':
+
+    45,087,635,490      instructions                                                            (45.41%)
+        28,607,451      L1-dcache-misses                                                        (45.43%)
+         3,842,193      cache-misses                                                            (45.45%)
+         2,102,284      l2_cache_req_stat.ls_rd_blk_c                                           (45.48%)
+         1,229,269      ls_any_fills_from_sys.mem_io_local                                        (45.49%)
+           303,496      ls_hw_pf_dc_fills.mem_io_local                                          (45.50%)
+    30,818,253,596      all_data_cache_accesses                                                 (45.49%)
+            34,379      ls_sw_pf_dc_fills.mem_io_local                                          (45.47%)
+        28,728,744      l2_cache_accesses_from_dc_misses                                        (45.45%)
+         1,194,261      l1_data_cache_fills_from_memory                                         (45.43%)
+           870,573      ls_dmnd_fills_from_sys.mem_io_local                                        (45.41%)
+
+       4.989696930 seconds time elapsed
+
+       4.607120000 seconds user
+       0.380844000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 128 dim 256 table 10^6 prefetch = 16 fill level = l3"
+simd 128 dim 256 table 10^6 prefetch = 16 fill level = l3
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:193:22: warning: ignoring attributes on template argument ‘__m128’ [-Wignored-attributes]
+  193 |         vector<__m128> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 589 microseconds.
+Time WITH software prefetching and SIMD: 419 microseconds.Speedup (with software prefetching and simd) = 1.40573x
+
+ Performance counter stats for './emb':
+
+    90,170,774,208      instructions                                                            (45.44%)
+        56,726,862      L1-dcache-misses                                                        (45.44%)
+         5,405,669      cache-misses                                                            (45.46%)
+         2,329,435      l2_cache_req_stat.ls_rd_blk_c                                           (45.47%)
+           741,366      ls_any_fills_from_sys.mem_io_local                                        (45.48%)
+           356,291      ls_hw_pf_dc_fills.mem_io_local                                          (45.47%)
+    61,077,524,178      all_data_cache_accesses                                                 (45.46%)
+             7,434      ls_sw_pf_dc_fills.mem_io_local                                          (45.46%)
+        57,097,326      l2_cache_accesses_from_dc_misses                                        (45.45%)
+           704,499      l1_data_cache_fills_from_memory                                         (45.44%)
+           312,401      ls_dmnd_fills_from_sys.mem_io_local                                        (45.43%)
+
+       8.962846447 seconds time elapsed
+
+       8.216366000 seconds user
+       0.738583000 seconds sys
+
+
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ echo "simd 128 dim 128 table 10^7 prefetch = 16 fill level = l3"
+simd 128 dim 128 table 10^7 prefetch = 16 fill level = l3
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ g++ -mavx emb.cpp -o emb
+emb.cpp: In function ‘long long int run_with_prefetching(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:66:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   66 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:140:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  140 | }
+      | ^
+emb.cpp: In function ‘long long int run_with_prefetching_simd(const std::vector<float>&, const std::vector<int>&, const std::vector<int>&)’:
+emb.cpp:193:22: warning: ignoring attributes on template argument ‘__m128’ [-Wignored-attributes]
+  193 |         vector<__m128> simd_registers(chunk_width);
+      |                      ^
+arpitmeher@arpitmeher-LOQ-15ARP9:~/Downloads/ACA_assignment1-main/ACA/PA-1-main/PA1/Task2$ sudo perf stat -e instructions,L1-dcache-misses,cache-misses,l2_cache_req_stat.ls_rd_blk_c,ls_any_fills_from_sys.mem_io_local,ls_hw_pf_dc_fills.mem_io_local,all_data_cache_accesses,ls_sw_pf_dc_fills.mem_io_local,l2_cache_accesses_from_dc_misses,l1_data_cache_fills_from_memory,ls_dmnd_fills_from_sys.mem_io_local ./emb
+
+Time WITHOUT software prefetching: 432 microseconds.
+Time WITH software prefetching and SIMD: 304 microseconds.Speedup (with software prefetching and simd) = 1.42105x
+
+ Performance counter stats for './emb':
+
+   450,803,702,760      instructions                                                            (45.45%)
+       279,175,122      L1-dcache-misses                                                        (45.45%)
+        19,415,941      cache-misses                                                            (45.45%)
+         9,578,013      l2_cache_req_stat.ls_rd_blk_c                                           (45.46%)
+         3,047,947      ls_any_fills_from_sys.mem_io_local                                        (45.46%)
+         1,557,170      ls_hw_pf_dc_fills.mem_io_local                                          (45.46%)
+   308,034,813,373      all_data_cache_accesses                                                 (45.46%)
+            21,096      ls_sw_pf_dc_fills.mem_io_local                                          (45.46%)
+       281,325,760      l2_cache_accesses_from_dc_misses                                        (45.45%)
+         2,994,198      l1_data_cache_fills_from_memory                                         (45.45%)
+         1,378,577      ls_dmnd_fills_from_sys.mem_io_local                                        (45.45%)
+
+      41.719847195 seconds time elapsed
+
+      39.378179000 seconds user
+       2.325242000 seconds sys
